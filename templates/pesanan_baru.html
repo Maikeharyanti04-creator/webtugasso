@@ -1,0 +1,113 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container">
+    <h2>Pesanan Baru</h2>
+
+    <form method="POST" action="{{ url_for('pesanan_baru') }}" class="form-box">
+        <div class="form-group">
+            <label>Nama Pengirim:</label>
+            <input type="text" name="pengirim" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Penerima:</label>
+            <input type="text" name="penerima" required>
+        </div>
+
+        <div class="form-group">
+            <label>Status:</label>
+            <select name="status" required>
+                <option value="Diproses">Diproses</option>
+                <option value="Dikirim">Dikirim</option>
+                <option value="Selesai">Selesai</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Waktu:</label>
+            <input type="datetime-local" name="waktu" required>
+        </div>
+
+        <button type="submit" class="btn-submit">Tambah Pesanan</button>
+    </form>
+
+    <hr>
+
+    <h3>Daftar Pesanan</h3>
+    <table class="data-table">
+        <tr>
+            <th>ID</th>
+            <th>Pengirim</th>
+            <th>Penerima</th>
+            <th>Status</th>
+            <th>Waktu</th>
+        </tr>
+        {% for p in pesanan %}
+        <tr>
+            <td>{{ p[0] }}</td>
+            <td>{{ p[1] }}</td>
+            <td>{{ p[2] }}</td>
+            <td>{{ p[5] }}</td>
+            <td>{{ p[6] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<style>
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #ffe6f0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(255, 0, 128, 0.2);
+}
+h2, h3 {
+    text-align: center;
+    color: #d63384;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+label {
+    font-weight: bold;
+    color: #d63384;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ffb6c1;
+    border-radius: 8px;
+}
+.btn-submit {
+    background-color: #d63384;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+}
+.btn-submit:hover {
+    background-color: #c2185b;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.data-table th, .data-table td {
+    border: 1px solid #f8c4d8;
+    padding: 10px;
+    text-align: center;
+}
+.data-table th {
+    background-color: #f9d6e3;
+    color: #b51775;
+}
+</style>
+{% endblock %}
+
+

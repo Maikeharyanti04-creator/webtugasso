@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Kirim Paket</h2>
+<form method="POST">
+    <input name="pengirim" placeholder="Nama Pengirim" required>
+    <input name="penerima" placeholder="Nama Penerima" required>
+    <input name="alamat" placeholder="Alamat Tujuan" required>
+    <input name="catatan" placeholder="Catatan (opsional)">
+    <input type="submit" value="Kirim Paket">
+</form>
+{% endblock %}

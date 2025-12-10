@@ -1,0 +1,173 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="dashboard-container">
+
+  <!-- Kartu Pesanan Baru -->
+  <div class="card">
+    <h2>📦 Pesanan Baru</h2>
+    {% if pesanan %}
+      <div class="card-list">
+        {% for p in pesanan %}
+        <div class="card-item">
+          <div class="info">
+            <strong>{{ p[1] }}</strong> → {{ p[2] }}
+            <p><span class="status">{{ p[5] }}</span> | {{ p[6] }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">Tidak ada pesanan baru</p>
+    {% endif %}
+  </div>
+
+  <!-- Kartu Kirim Paket -->
+  <div class="card">
+    <h2>🚚 Kirim Paket</h2>
+    <form method="POST" action="{{ url_for('kirim_paket') }}" class="form-grid">
+      <input type="text" name="pengirim" placeholder="Nama Pengirim" required>
+      <input type="text" name="penerima" placeholder="Nama Penerima" required>
+      <input type="text" name="alamat" placeholder="Alamat Tujuan" required>
+      <textarea name="catatan" placeholder="Catatan (opsional)"></textarea>
+      <button type="submit" class="btn">Kirim Paket</button>
+    </form>
+  </div>
+
+  <!-- Kartu Riwayat Terakhir -->
+  <div class="card">
+    <h2>🕓 Riwayat Terakhir</h2>
+    {% if riwayat %}
+      <div class="card-list">
+        {% for r in riwayat %}
+        <div class="card-item">
+          <div class="info">
+            <strong>{{ r[1] }}</strong> → {{ r[2] }}
+            <p><span class="status">{{ r[3] }}</span> | {{ r[4] }}</p>
+            <small>{{ r[5] }}</small>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">Belum ada riwayat pengiriman</p>
+    {% endif %}
+  </div>
+
+</div>
+
+<style>
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 25px;
+}
+
+/* Kartu utama */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 12px rgba(255, 105, 180, 0.15);
+  padding: 25px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(255, 105, 180, 0.25);
+}
+
+/* Header judul */
+.card h2 {
+  background: linear-gradient(90deg, #ff66a3, #ff99cc);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 1.3em;
+  margin-top: 0;
+  box-shadow: 0 2px 5px rgba(255, 105, 180, 0.3);
+}
+
+/* Daftar pesanan dan riwayat */
+.card-list {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-item {
+  background: #fff0f6;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border-left: 5px solid #ff66a3;
+  transition: 0.2s;
+}
+
+.card-item:hover {
+  background: #ffe6f0;
+  transform: translateX(3px);
+}
+
+.info strong {
+  color: #d63384;
+}
+
+.status {
+  color: #ff3385;
+  font-weight: bold;
+}
+
+.empty {
+  color: #888;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* Form kirim paket */
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.form-grid input,
+.form-grid textarea {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ffd6e7;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9em;
+  min-width: 180px;
+}
+
+.form-grid textarea {
+  flex-basis: 100%;
+  resize: none;
+  height: 70px;
+}
+
+.form-grid input:focus,
+.form-grid textarea:focus {
+  border-color: #ff66a3;
+  box-shadow: 0 0 5px rgba(255, 102, 163, 0.4);
+}
+
+.btn {
+  background: #ff66a3;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #ff3385;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LDR Ekspres{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+    <header>
+        <h1>LDR Ekspres</h1>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+            <a href="{{ url_for('pesanan_baru') }}">🆕 Pesanan Baru</a>
+            <a href="{{ url_for('kirim_paket') }}">📦 Kirim Paket</a>
+            <a href="{{ url_for('riwayat') }}">🕒 Riwayat</a>
+            <a href="{{ url_for('logout') }}">🚪 Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash">
+                    {% for cat, msg in messages %}
+                        <li class="{{ cat }}">{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>© 2025 LDR Ekspres</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+{% block title %}LDR Express{% endblock %}
+{% block header %}LDR Express - Jasa Kirim Paket{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Selamat datang di LDR Express</h2>
+  <p>Silakan masuk untuk mengelola pesanan.</p>
+  <a href="{{ url_for('login') }}" class="btn-primary">Masuk</a>
+</div>
+{% endblock %}
